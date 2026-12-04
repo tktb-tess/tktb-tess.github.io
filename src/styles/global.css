@@ -1,3 +1,6 @@
+@layer properties, theme, base, components, utilities;
+@import 'https://api.tktb-tess.dev/fonts/Inter/font-face.css';
+@import 'https://api.tktb-tess.dev/fonts/Charis/font-face.css';
 @import 'tailwindcss';
 
 @font-face {
@@ -14,14 +17,14 @@
 
 @theme {
   --font-sans:
-    'Inter-Variable', 'Arial', 'Helvetica Neue', 'noto-sans-jp',
+    'inter-variable', 'Arial', 'Helvetica Neue', 'noto-sans-jp',
     'BIZ UDPGothic', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans',
     'Noto Sans Canadian Aboriginal', 'Noto Sans Runic', sans-serif, 'Segoe UI';
   --font-title:
-    'Inter-Variable', 'Arial', 'Helvetica Neue', 'noto-for-title',
+    'inter-variable', 'Arial', 'Helvetica Neue', 'noto-for-title',
     'Noto Sans JP', sans-serif, 'Segoe UI';
   --font-serif:
-    'Charis-Web', 'Times New Roman', 'Noto Serif JP', 'Noto Serif CJK JP',
+    'charis-web', 'Times New Roman', 'Noto Serif JP', 'Noto Serif CJK JP',
     'BIZ UDPMincho', 'Hiragino Mincho ProN', 'Hiragino Serif', serif, 'Segoe UI';
   --font-ipa: var(--font-serif);
 
