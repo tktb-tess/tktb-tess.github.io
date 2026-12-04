@@ -2,7 +2,7 @@
   "name": "tktb-tess.github.io",
   "type": "module",
   "private": true,
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -16,16 +16,17 @@
   ],
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^24.19.2",
-    "astro": "^7.4.7",
+    "@types/node": "^26.6.11",
+    "astro": "^7.4.13",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.18.0",
+      "version": "12.25.0",
       "onFail": "download"
     }
-  }
+  },
+  "packageManager": "pnpm@12.25.0"
 }
