@@ -6,4 +6,3 @@ minimumReleaseAge: 4320
 onlyBuiltDependencies:
   - '@tailwindcss/oxide'
   - sharp
-

@@ -1,15 +1,18 @@
 export interface PageData {
   readonly title: string;
-  readonly description?: string;
+  readonly description?: string | undefined;
 }
 
 export type PageDataMap = ReadonlyMap<string, PageData>;
 
-const pageDataMap: PageDataMap = new Map([
-  ['/xprmnt/', { title: 'Experiment' }],
-  ['/memo/math/4n_1_sum_of_sq/', { title: '4n + 1型素数を2平方和に分解' }],
-]);
+const pageDataMap: PageDataMap = new Map();
 
 export function getPageData(path: string): PageData {
-  return pageDataMap.get(path) ?? { title: '[NODATA]' };
+  const data = pageDataMap.get(path);
+
+  if (data == null) {
+    throw Error('PageData is missing');
+  }
+
+  return data;
 }
