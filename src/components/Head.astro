@@ -5,18 +5,18 @@ import Preloads from './Preloads.astro';
 interface Props {
   path: string;
   title: string;
-  description?: string;
+  description?: string | undefined;
 }
 
 const { title, path, description } = Astro.props;
 ---
 
 <head>
-  <meta charset='utf-8' />
+  <meta charset="utf-8" />
   <Preloads />
   <OGP {title} {description} {path} />
-  <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-  <link rel='icon' href='/favicon.ico' />
-  <meta name='generator' content={Astro.generator} />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" />
+  <meta name="generator" content={Astro.generator} />
   <title>{title}</title>
 </head>

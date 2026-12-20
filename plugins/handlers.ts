@@ -102,18 +102,14 @@ export const tableHandler: Handler = (_, node: Mdast.Table) => {
     throw TypeError('unexpected: `head` is undefined');
   }
 
-  const headThs = head.children
-    .map((th) => tcHandler(th, 'th'))
-    .filter((e) => e != null);
+  const headThs = head.children.map((th) => tcHandler(th, 'th')).filter((e) => e != null);
 
   const cond = headThs.some((th) => th.children.length > 0);
 
   const thead = cond ? h('thead', h('tr', headThs)) : null;
 
   const bodyTrs = body.map((row) => {
-    return row.children
-      .map((td) => tcHandler(td, 'td'))
-      .filter((e) => e != null);
+    return row.children.map((td) => tcHandler(td, 'td')).filter((e) => e != null);
   });
 
   // 左罫線が正しく表示されるようにする

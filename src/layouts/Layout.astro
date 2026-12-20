@@ -1,33 +1,28 @@
 ---
-import '../styles/global.css';
-import Head from '../components/Head.astro';
-import BreadCrumb from '../components/BreadCrumb.astro';
-import ToTopBtn from '../components/ToTopBtn.astro';
-import { type PageData, getPageData } from '../modules/data';
-import { SITE_NAME } from '../modules/consts';
+import '$/styles/global.css';
+import Head from '$/components/Head.astro';
+import ToTopBtn from '$/components/ToTopBtn.astro';
+import { type PageData, getPageData } from '$/modules/data';
+import { SITE_NAME } from '$/modules/consts';
 
 interface Props {
-  readonly pageData?: PageData;
+  readonly pageData?: PageData | undefined;
 }
 
 const path = Astro.originPathname;
-const { title, description }: PageData =
-  Astro.props.pageData ?? getPageData(path);
+const { title, description }: PageData = Astro.props.pageData ?? getPageData(path);
 const fullTitle = path === '/' ? SITE_NAME : `${title} | ${SITE_NAME}`;
 const h1Title = path === '/' ? SITE_NAME : title;
 ---
 
 <!doctype html>
-<html lang='ja'>
+<html lang="ja">
   <Head {path} title={fullTitle} {description} />
   <body>
     <header>
-      <h1 class='title'>
-        {h1Title}
-      </h1>
+      <h1 class="title">{h1Title}</h1>
     </header>
     <main>
-      {path !== '/' && <BreadCrumb {path} />}
       <div>
         <slot />
       </div>
@@ -37,11 +32,11 @@ const h1Title = path === '/' ? SITE_NAME : title;
 </html>
 
 <style lang="postcss">
-  @reference '../styles/global.css';
+  @reference '$/styles/global.css';
 
   @layer components {
     body {
-      @apply max-xl:flow-root xl:grid bg-side text-text;
+      @apply bg-side text-text max-xl:flow-root xl:grid;
 
       grid-template-areas:
         'h h h'
@@ -67,7 +62,7 @@ const h1Title = path === '/' ? SITE_NAME : title;
     }
 
     main {
-      @apply px-4 pbe-36 bg-main min-block-lvh;
+      @apply bg-main px-4 pbe-36 min-block-lvh;
       grid-area: m;
     }
 
@@ -76,8 +71,7 @@ const h1Title = path === '/' ? SITE_NAME : title;
     }
 
     .title {
-      @apply max-sm:text-4xl sm:text-5xl font-extralight font-title 
-        text-balance my-title-mb text-center;
+      @apply font-title my-title-mb text-center font-extralight text-balance max-sm:text-4xl sm:text-5xl;
     }
   }
 </style>
