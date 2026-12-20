@@ -16,5 +16,5 @@
       "$/*": ["./src/*"]
     }
   },
-  "include": [".astro/types.d.ts", "*.config.ts", "*.config.mjs"]
+  "include": ["src", ".astro/types.d.ts", "*.config.ts", "*.config.mjs"]
 }
